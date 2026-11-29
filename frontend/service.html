@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service details | Seva Info</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="sample-strip">Sample data for demonstration. Not an official government website.</div>
+  <header class="site-header">
+    <a class="brand" href="/">Seva Info</a>
+    <span class="office">Demo Taluk Office (sample)</span>
+  </header>
+  <main class="detail-page">
+    <a class="back" href="/">&larr; All services</a>
+    <p id="message" class="message" aria-live="polite">Loading service...</p>
+    <article id="detail" class="detail" hidden>
+      <h1 id="name"></h1>
+      <p class="dept" id="dept"></p>
+      <span id="badge" class="badge"></span>
+      <p id="explain" class="explain"></p>
+      <dl class="facts">
+        <dt>Last confirmed by staff</dt>
+        <dd id="confirmed"></dd>
+        <dt>Status checked</dt>
+        <dd id="checked"></dd>
+      </dl>
+      <h2>About this service</h2>
+      <p id="description"></p>
+    </article>
+  </main>
+  <script type="module" src="/js/service.js"></script>
+</body>
+</html>

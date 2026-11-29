@@ -1,10 +1,4 @@
-const STATUS = {
-  confirmed_operating: { label: "Confirmed operating", css: "badge-ok" },
-  not_recently_confirmed: { label: "Not recently confirmed", css: "badge-warn" },
-  unavailable: { label: "Temporarily unavailable", css: "badge-bad" },
-  outage_ended_unconfirmed: { label: "Outage ended, not yet confirmed", css: "badge-warn" },
-  closed: { label: "Closed (outside working hours)", css: "badge-closed" },
-};
+import { STATUS } from "/js/status.js";
 
 const form = document.getElementById("search-form");
 const input = document.getElementById("q");
@@ -18,7 +12,10 @@ function makeCard(service) {
   card.className = "card";
 
   const title = document.createElement("h3");
-  title.textContent = service.name_en;
+  const link = document.createElement("a");
+  link.href = `/service.html?id=${service.id}`;
+  link.textContent = service.name_en;
+  title.append(link);
 
   const department = document.createElement("p");
   department.className = "dept";

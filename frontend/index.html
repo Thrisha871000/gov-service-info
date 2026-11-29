@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seva Info: Government service availability</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="sample-strip">Sample data for demonstration. Not an official government website.</div>
+  <header class="site-header">
+    <a class="brand" href="/">Seva Info</a>
+    <span class="office">Demo Taluk Office (sample)</span>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Know before you go to the office</h1>
+      <p>Find the right department and check whether a service is working today.</p>
+      <form class="search" role="search" id="search-form">
+        <label for="q" class="visually-hidden">Search a service</label>
+        <input id="q" name="q" type="search" maxlength="100" autocomplete="off"
+               placeholder="Search, e.g. income certificate">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+    <section class="results-section">
+      <h2>Services today</h2>
+      <p id="message" class="message" aria-live="polite"></p>
+      <ul class="cards" id="results"></ul>
+    </section>
+  </main>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

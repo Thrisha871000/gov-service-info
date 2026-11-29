@@ -1,10 +1,15 @@
+from datetime import time
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
-from app.models import Department, Office, Service
+from app.models import Department, DepartmentSchedule, Office, Service
 
 OFFICE_NAME = "Demo Taluk Office (sample)"
+OPENS_AT = time(10, 0)
+CLOSES_AT = time(17, 30)
+SUNDAY = 6
 
 SAMPLE_SERVICES = {
     "Revenue": [
@@ -24,6 +29,29 @@ SAMPLE_SERVICES = {
 }
 
 
+def seed_schedule(db: Session, dept: Department) -> None:
+    for weekday in range(7):
+        existing = db.scalar(
+            select(DepartmentSchedule).where(
+                DepartmentSchedule.department_id == dept.id,
+                DepartmentSchedule.weekday == weekday,
+            )
+        )
+        if existing is not None:
+            continue
+        if weekday == SUNDAY:
+            db.add(DepartmentSchedule(department_id=dept.id, weekday=weekday, is_closed=True))
+        else:
+            db.add(
+                DepartmentSchedule(
+                    department_id=dept.id,
+                    weekday=weekday,
+                    opens_at=OPENS_AT,
+                    closes_at=CLOSES_AT,
+                )
+            )
+
+
 def seed(db: Session) -> None:
     office = db.scalar(select(Office).where(Office.name_en == OFFICE_NAME))
     if office is None:
@@ -41,6 +69,8 @@ def seed(db: Session) -> None:
             dept = Department(office_id=office.id, name_en=dept_name)
             db.add(dept)
             db.flush()
+
+        seed_schedule(db, dept)
 
         for service_name in service_names:
             existing = db.scalar(

@@ -90,7 +90,8 @@ def evaluate_status(facts: StatusFacts) -> Status:
         ended = _ended_at(interruption, facts.now)
         if ended is None:
             return Status.UNAVAILABLE
-        end_times.append(ended)
+        if _to_ist(ended).date() == _to_ist(facts.now).date():
+            end_times.append(ended)
 
     if end_times:
         confirmed = facts.last_confirmed_at

@@ -123,3 +123,18 @@ def test_confirmation_from_yesterday_is_not_recent():
     yesterday = ist(1, 17, 20) - timedelta(days=1)
     result = evaluate_status(facts(ist(1, 10, 10), last_confirmed_at=yesterday))
     assert result == Status.NOT_RECENTLY_CONFIRMED
+
+
+def test_outage_resolved_yesterday_does_not_block_today():
+    problem = Interruption(
+        started_at=ist(1, 10, 30) - timedelta(days=1),
+        resolved_at=ist(1, 11, 30) - timedelta(days=1),
+    )
+    result = evaluate_status(facts(ist(1, 11), interruptions=[problem]))
+    assert result == Status.NOT_RECENTLY_CONFIRMED
+
+
+def test_unresolved_outage_from_yesterday_is_still_unavailable():
+    problem = Interruption(started_at=ist(1, 10, 30) - timedelta(days=1))
+    result = evaluate_status(facts(ist(1, 11), interruptions=[problem]))
+    assert result == Status.UNAVAILABLE

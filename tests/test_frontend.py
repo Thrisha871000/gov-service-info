@@ -30,3 +30,8 @@ def test_service_script_calls_the_api(client):
     response = client.get("/js/service.js")
     assert response.status_code == 200
     assert "/api/v1/services/" in response.text
+
+
+def test_service_script_loads_the_document_list(client):
+    response = client.get("/js/service.js")
+    assert "/documents" in response.text

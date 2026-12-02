@@ -1,15 +1,16 @@
-from datetime import time
+from datetime import date, time
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
-from app.models import Department, DepartmentSchedule, Office, Service
+from app.models import Department, DepartmentSchedule, Office, Service, ServiceDocument
 
 OFFICE_NAME = "Demo Taluk Office (sample)"
 OPENS_AT = time(10, 0)
 CLOSES_AT = time(17, 30)
 SUNDAY = 6
+SAMPLE_NOTE = "Sample item. Not an official requirement."
 
 SAMPLE_SERVICES = {
     "Revenue": [
@@ -26,6 +27,19 @@ SAMPLE_SERVICES = {
         "Birth certificate",
         "Death certificate",
     ],
+}
+
+DEFAULT_DOCUMENTS = [
+    ("Identity proof", True),
+    ("Address proof", True),
+    ("Passport-size photograph", False),
+]
+
+EXTRA_DOCUMENTS = {
+    "Income certificate": [("Income proof", True)],
+    "Land record (RTC) information": [("Survey number details", True)],
+    "Birth certificate": [("Hospital birth record", True)],
+    "Death certificate": [("Doctor's or hospital death record", True)],
 }
 
 
@@ -52,6 +66,28 @@ def seed_schedule(db: Session, dept: Department) -> None:
             )
 
 
+def seed_documents(db: Session, service: Service) -> None:
+    items = DEFAULT_DOCUMENTS + EXTRA_DOCUMENTS.get(service.name_en, [])
+    for order, (name, required) in enumerate(items, start=1):
+        existing = db.scalar(
+            select(ServiceDocument).where(
+                ServiceDocument.service_id == service.id,
+                ServiceDocument.name_en == name,
+            )
+        )
+        if existing is None:
+            db.add(
+                ServiceDocument(
+                    service_id=service.id,
+                    name_en=name,
+                    note_en=SAMPLE_NOTE,
+                    is_required=required,
+                    sort_order=order,
+                    reviewed_on=date.today(),
+                )
+            )
+
+
 def seed(db: Session) -> None:
     office = db.scalar(select(Office).where(Office.name_en == OFFICE_NAME))
     if office is None:
@@ -73,19 +109,20 @@ def seed(db: Session) -> None:
         seed_schedule(db, dept)
 
         for service_name in service_names:
-            existing = db.scalar(
+            service = db.scalar(
                 select(Service).where(
                     Service.department_id == dept.id, Service.name_en == service_name
                 )
             )
-            if existing is None:
-                db.add(
-                    Service(
-                        department_id=dept.id,
-                        name_en=service_name,
-                        description_en="Sample description for demonstration only.",
-                    )
+            if service is None:
+                service = Service(
+                    department_id=dept.id,
+                    name_en=service_name,
+                    description_en="Sample description for demonstration only.",
                 )
+                db.add(service)
+                db.flush()
+            seed_documents(db, service)
     db.commit()
 
 

@@ -6,7 +6,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.models import Service
+from app.models import Service, ServiceDocument
+from app.schemas.document import DocumentOut, ServiceDocuments
 from app.schemas.service import DepartmentOut, ServiceDetail, ServiceSummary
 from app.services.status import Status, evaluate_status
 from app.services.status_service import load_facts, utc_now
@@ -57,4 +58,23 @@ def get_service(service_id: int, db: DbSession):
         description_kn=service.description_kn,
         last_confirmed_at=_aware(facts.last_confirmed_at),
         checked_at=_aware(now),
+    )
+
+
+@router.get("/services/{service_id}/documents", response_model=ServiceDocuments)
+def get_service_documents(service_id: int, db: DbSession):
+    service = db.get(Service, service_id)
+    if service is None or not service.is_active:
+        raise HTTPException(status_code=404, detail="Service not found")
+    documents = db.scalars(
+        select(ServiceDocument)
+        .where(ServiceDocument.service_id == service_id, ServiceDocument.is_active.is_(True))
+        .order_by(ServiceDocument.sort_order, ServiceDocument.id)
+    ).all()
+    review_dates = [document.reviewed_on for document in documents]
+    reviewed_on = None if not review_dates or None in review_dates else min(review_dates)
+    return ServiceDocuments(
+        service_id=service_id,
+        reviewed_on=reviewed_on,
+        documents=[DocumentOut.model_validate(document) for document in documents],
     )

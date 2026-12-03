@@ -1,12 +1,15 @@
 from typing import Annotated
 
 from fastapi import APIRouter, Cookie, Depends, HTTPException, Response
+from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.core.deps import SESSION_COOKIE, CurrentSession
+from app.core.deps import SESSION_COOKIE, CsrfProtected, CurrentSession
+from app.core.security import hash_password, verify_password
 from app.db import get_db
-from app.schemas.auth import LoginRequest, LoginResponse, UserOut
+from app.models import UserSession
+from app.schemas.auth import ChangePasswordRequest, LoginRequest, LoginResponse, UserOut
 from app.services.auth import (
     ABSOLUTE_TIMEOUT,
     AccountLocked,
@@ -68,3 +71,30 @@ def logout(
     if session_token is not None:
         delete_session(db, session_token)
     response.delete_cookie(SESSION_COOKIE, **_cookie_settings())
+
+
+@router.post("/change-password", status_code=204)
+def change_password(
+    body: ChangePasswordRequest,
+    current: CurrentSession,
+    _csrf: CsrfProtected,
+    db: DbSession,
+):
+    user, session = current
+    if not verify_password(user.password_hash, body.current_password):
+        raise HTTPException(status_code=400, detail="Current password is incorrect.")
+    if body.new_password == body.current_password:
+        raise HTTPException(
+            status_code=400, detail="The new password must be different from the current one."
+        )
+    try:
+        new_hash = hash_password(body.new_password)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from None
+
+    user.password_hash = new_hash
+    user.must_change_password = False
+    db.execute(
+        delete(UserSession).where(UserSession.user_id == user.id, UserSession.id != session.id)
+    )
+    db.commit()

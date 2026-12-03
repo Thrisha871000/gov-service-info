@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     environment: str = "development"
     database_url: str
     freshness_hours: int = 3
+    cookie_secure: bool = False
 
 
 settings = Settings()

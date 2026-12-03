@@ -8,12 +8,14 @@ from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.db import get_db
+from app.routers.auth import router as auth_router
 from app.routers.public import router as public_router
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
 app = FastAPI(title=settings.app_name, version="0.1.0")
 app.include_router(public_router)
+app.include_router(auth_router)
 
 DbSession = Annotated[Session, Depends(get_db)]
 

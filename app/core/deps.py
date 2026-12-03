@@ -1,6 +1,7 @@
+import secrets
 from typing import Annotated
 
-from fastapi import Cookie, Depends, HTTPException
+from fastapi import Cookie, Depends, Header, HTTPException
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -9,6 +10,7 @@ from app.services.auth import get_session
 from app.services.status_service import utc_now
 
 SESSION_COOKIE = "session"
+CSRF_HEADER = "X-CSRF-Token"
 
 
 def get_current_session(
@@ -25,3 +27,17 @@ def get_current_session(
 
 
 CurrentSession = Annotated[tuple[StaffUser, UserSession], Depends(get_current_session)]
+
+
+def require_csrf(
+    current: CurrentSession,
+    x_csrf_token: Annotated[str | None, Header()] = None,
+) -> None:
+    """Refuse the request unless it carries this session's secret CSRF token."""
+    _, session = current
+    sent = (x_csrf_token or "").encode()
+    if not x_csrf_token or not secrets.compare_digest(sent, session.csrf_token.encode()):
+        raise HTTPException(status_code=403, detail="Missing or invalid CSRF token.")
+
+
+CsrfProtected = Annotated[None, Depends(require_csrf)]

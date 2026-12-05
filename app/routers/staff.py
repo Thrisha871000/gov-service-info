@@ -8,7 +8,8 @@ from sqlalchemy.orm import Session
 from app.core.deps import CsrfProtected, CurrentSession
 from app.db import get_db
 from app.models import Service, ServiceConfirmation, ServiceInterruption
-from app.schemas.staff import ConfirmOut, InterruptionCreate, InterruptionOut
+from app.schemas.service import DepartmentOut
+from app.schemas.staff import ConfirmOut, InterruptionCreate, InterruptionOut, StaffServiceOut
 from app.services import audit
 from app.services.permissions import PermissionDenied, ensure_can_manage_service
 from app.services.status import evaluate_status
@@ -186,3 +187,27 @@ def resolve_interruption(
     )
     db.commit()
     return _interruption_out(interruption)
+
+
+@router.get("/services", response_model=list[StaffServiceOut])
+def list_my_services(current: CurrentSession, db: DbSession):
+    user, _ = current
+    query = select(Service).where(Service.is_active.is_(True)).order_by(Service.id)
+    if user.role != "admin":
+        query = query.where(Service.department_id == user.department_id)
+    now = utc_now()
+    items = []
+    for service in db.scalars(query).all():
+        facts = load_facts(db, service, now)
+        active = _active_interruption(db, service.id, now)
+        items.append(
+            StaffServiceOut(
+                id=service.id,
+                name_en=service.name_en,
+                department=DepartmentOut.model_validate(service.department),
+                status=evaluate_status(facts),
+                last_confirmed_at=_aware(facts.last_confirmed_at),
+                active_interruption=_interruption_out(active) if active else None,
+            )
+        )
+    return items

@@ -277,3 +277,71 @@ def test_a_problem_past_its_expected_end_does_not_block_a_new_report(client, db,
     db.commit()
     headers = login_as(client, "staff@example.com")
     assert report(client, world["income"], headers).status_code == 201
+
+
+def list_services(client):
+    return client.get("/api/v1/staff/services")
+
+
+def test_service_list_requires_login(client, world):
+    assert list_services(client).status_code == 401
+
+
+def test_staff_sees_only_their_own_departments_active_services(client, world):
+    login_as(client, "staff@example.com")
+    names = [item["name_en"] for item in list_services(client).json()]
+    assert names == ["Income certificate", "Caste certificate"]
+
+
+def test_outsider_sees_only_their_own_departments_services(client, world):
+    login_as(client, "outsider@example.com")
+    names = [item["name_en"] for item in list_services(client).json()]
+    assert names == ["Ration card"]
+
+
+def test_admin_sees_every_active_service(client, world):
+    login_as(client, "admin@example.com")
+    names = [item["name_en"] for item in list_services(client).json()]
+    assert names == ["Income certificate", "Caste certificate", "Ration card"]
+
+
+def test_list_shows_status_and_last_confirmation(client, world):
+    headers = login_as(client, "staff@example.com")
+    confirm(client, world["income"], headers)
+    items = {item["name_en"]: item for item in list_services(client).json()}
+    assert items["Income certificate"]["status"] == "confirmed_operating"
+    assert items["Income certificate"]["last_confirmed_at"] == "2026-12-01T05:30:00Z"
+    assert items["Caste certificate"]["status"] == "not_recently_confirmed"
+    assert items["Caste certificate"]["last_confirmed_at"] is None
+
+
+def test_list_shows_the_active_problem_so_it_can_be_resolved(client, world):
+    headers = login_as(client, "staff@example.com")
+    created = report(client, world["income"], headers, details="Server is down").json()
+    items = {item["name_en"]: item for item in list_services(client).json()}
+    problem = items["Income certificate"]["active_interruption"]
+    assert problem["id"] == created["id"]
+    assert problem["reason"] == "server_down"
+    assert items["Income certificate"]["status"] == "unavailable"
+    assert items["Caste certificate"]["active_interruption"] is None
+
+
+def test_a_problem_past_its_expected_end_is_not_listed_as_active(client, db, world):
+    db.add(
+        ServiceInterruption(
+            service_id=world["income"].id,
+            reason="server_down",
+            started_at=NOW - timedelta(hours=2),
+            expected_end_at=NOW - timedelta(hours=1),
+        )
+    )
+    db.commit()
+    login_as(client, "staff@example.com")
+    items = {item["name_en"]: item for item in list_services(client).json()}
+    assert items["Income certificate"]["active_interruption"] is None
+    assert items["Income certificate"]["status"] == "outage_ended_unconfirmed"
+
+
+def test_user_who_must_change_password_cannot_list_services(client, world):
+    login_as(client, "newbie@example.com")
+    assert list_services(client).status_code == 403

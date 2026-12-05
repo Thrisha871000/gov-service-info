@@ -1,8 +1,14 @@
+import secrets
+
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 
 MIN_PASSWORD_LENGTH = 10
 MAX_PASSWORD_LENGTH = 128
+
+# No look-alike characters: 0/O, 1/l/I.
+TEMPORARY_PASSWORD_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"  # noqa: S105
+TEMPORARY_PASSWORD_LENGTH = 14
 
 _hasher = PasswordHasher()
 
@@ -34,3 +40,10 @@ def verify_password(password_hash: str, password: str) -> bool:
 def needs_rehash(password_hash: str) -> bool:
     """True if the hash was made with older, weaker settings."""
     return _hasher.check_needs_rehash(password_hash)
+
+
+def generate_temporary_password() -> str:
+    """A random password for a new or reset account. The person must change it at first login."""
+    return "".join(
+        secrets.choice(TEMPORARY_PASSWORD_ALPHABET) for _ in range(TEMPORARY_PASSWORD_LENGTH)
+    )

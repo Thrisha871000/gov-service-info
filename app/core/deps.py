@@ -41,3 +41,16 @@ def require_csrf(
 
 
 CsrfProtected = Annotated[None, Depends(require_csrf)]
+
+
+def require_admin(current: CurrentSession) -> StaffUser:
+    """The logged-in admin, or a 403 error."""
+    user, _ = current
+    if user.must_change_password:
+        raise HTTPException(status_code=403, detail="You must change your password first.")
+    if user.role != "admin":
+        raise HTTPException(status_code=403, detail="Admin access is required.")
+    return user
+
+
+AdminUser = Annotated[StaffUser, Depends(require_admin)]

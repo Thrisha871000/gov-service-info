@@ -244,3 +244,141 @@ body {
   font-size: 0.85rem;
   color: var(--text-soft);
 }
+
+.auth-page {
+  max-width: 26rem;
+  margin: 2rem auto;
+  padding: 0 1.25rem 3rem;
+}
+
+.auth-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 16px rgba(11, 24, 56, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.auth-card h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.hint {
+  margin: 0 0 0.75rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.auth-card label {
+  font-weight: 700;
+  margin-top: 0.5rem;
+}
+
+.auth-card input {
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+}
+
+.auth-card input:focus {
+  outline: 3px solid #8ec3ff;
+  border-color: var(--action);
+}
+
+.form-error {
+  min-height: 1.4rem;
+  margin: 0.5rem 0 0;
+  color: #8a150c;
+  font-weight: 700;
+}
+
+.btn {
+  background: var(--action);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 1.5rem;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+.small {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin: 0.4rem 0 0;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--action);
+  border: 1.5px solid var(--action);
+}
+
+.btn-danger {
+  background: #8a150c;
+}
+
+.problem {
+  background: #fbd3ce;
+  color: #8a150c;
+  border: 1px solid #ec9a92;
+  border-radius: 8px;
+  padding: 0.5rem 0.7rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.report-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.report-form select,
+.report-form textarea,
+.report-form input {
+  font: inherit;
+  padding: 0.5rem 0.6rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+}

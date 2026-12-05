@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Staff dashboard | Seva Info</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="sample-strip">Sample data for demonstration. Not an official government website.</div>
+  <header class="site-header">
+    <a class="brand" href="/">Seva Info</a>
+    <button type="button" class="link-button" id="logout">Log out</button>
+  </header>
+  <main class="results-section">
+    <h1>Staff dashboard</h1>
+    <p id="welcome" class="message"></p>
+    <p class="small">
+      Press "Confirm working" only after you have checked that the service works.
+      Citizens see your confirmation for 3 hours.
+    </p>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <ul class="cards" id="services"></ul>
+  </main>
+  <script type="module" src="/js/staff-dashboard.js"></script>
+</body>
+</html>

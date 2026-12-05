@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Staff login | Seva Info</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="sample-strip">Sample data for demonstration. Not an official government website.</div>
+  <header class="site-header">
+    <a class="brand" href="/">Seva Info</a>
+    <span class="office">Staff area</span>
+  </header>
+  <main class="auth-page">
+    <form class="auth-card" id="login-form">
+      <h1>Staff login</h1>
+      <p class="hint">For authorised staff of the office only.</p>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required maxlength="254">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password"
+             required maxlength="128">
+      <p id="error" class="form-error" role="alert"></p>
+      <button type="submit" class="btn" id="submit">Log in</button>
+    </form>
+  </main>
+  <script type="module" src="/js/staff-login.js"></script>
+</body>
+</html>

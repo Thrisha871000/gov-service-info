@@ -382,3 +382,85 @@ body {
   border-radius: 8px;
   color: var(--text);
 }
+
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.panel {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0 2rem;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.panel label {
+  font-weight: 700;
+  margin-top: 0.4rem;
+}
+
+.panel input,
+.panel select {
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: #fff;
+}
+
+.panel .btn {
+  margin-top: 0.75rem;
+  align-self: flex-start;
+}
+
+.temp-box {
+  background: #fff8dc;
+  border: 2px solid #e3b95a;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  max-width: 36rem;
+}
+
+.temp-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.temp-code {
+  display: inline-block;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 1.4rem;
+  letter-spacing: 0.08em;
+  background: #fff;
+  border: 1.5px solid #e3b95a;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  user-select: all;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0.2rem;
+}
+
+.tag-off {
+  background: #fbd3ce;
+  color: #8a150c;
+}

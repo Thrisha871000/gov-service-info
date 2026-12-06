@@ -230,6 +230,9 @@ async function loadServices() {
       return;
     }
     csrf = me.csrf_token;
+        if (me.user.role === "admin") {
+      document.getElementById("admin-link").hidden = false;
+    }
     welcome.textContent = `Signed in as ${me.user.full_name} (${me.user.role}).`;
     await loadServices();
   } catch {

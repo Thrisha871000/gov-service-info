@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Staff accounts | Seva Info</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="sample-strip">Sample data for demonstration. Not an official government website.</div>
+  <header class="site-header">
+    <a class="brand" href="/">Seva Info</a>
+    <span class="header-actions">
+      <a class="link-button" href="/staff/dashboard.html">Dashboard</a>
+      <button type="button" class="link-button" id="logout">Log out</button>
+    </span>
+  </header>
+  <main class="results-section">
+    <h1>Staff accounts</h1>
+    <p id="welcome" class="message"></p>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section class="temp-box" id="temp-box" hidden aria-live="polite">
+      <p class="temp-title" id="temp-for"></p>
+      <p><code class="temp-code" id="temp-code"></code></p>
+      <p class="small">
+        This password is shown only once. Give it to the person privately.
+        They must change it the first time they log in.
+      </p>
+      <div class="card-actions">
+        <button type="button" class="btn" id="copy">Copy</button>
+        <button type="button" class="btn btn-secondary" id="dismiss">Dismiss</button>
+      </div>
+    </section>
+
+    <form class="panel" id="create-form">
+      <h2>Add a staff member</h2>
+      <label for="full-name">Full name</label>
+      <input id="full-name" type="text" required maxlength="150" autocomplete="off">
+      <label for="email">Email</label>
+      <input id="email" type="email" required maxlength="254" autocomplete="off">
+      <label for="department">Department</label>
+      <select id="department" required>
+        <option value="">Choose a department</option>
+      </select>
+      <button type="submit" class="btn" id="create">Create account</button>
+    </form>
+
+    <h2>Everyone</h2>
+    <ul class="cards" id="staff"></ul>
+  </main>
+  <script type="module" src="/js/staff-admin.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import { loadNotices } from "/js/notices.js";
 import { STATUS } from "/js/status.js";
 
 const form = document.getElementById("search-form");
@@ -61,4 +62,10 @@ form.addEventListener("submit", (event) => {
   loadServices(input.value.trim());
 });
 
+loadNotices(
+  "/api/v1/notices",
+  document.getElementById("notices-section"),
+  document.getElementById("notices"),
+  document.getElementById("notices-message"),
+);
 loadServices();

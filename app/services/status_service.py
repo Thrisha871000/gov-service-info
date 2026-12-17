@@ -22,8 +22,12 @@ from app.services.status import (
 
 
 def utc_now() -> datetime:
-    """The current time in UTC, without a time zone attached (how MySQL stores it)."""
-    return datetime.now(UTC).replace(tzinfo=None)
+    """The current time in UTC, in whole seconds, without a time zone attached.
+
+    MySQL DATETIME columns round fractions of a second, which could store a time
+    that is later than "now". Working in whole seconds avoids that.
+    """
+    return datetime.now(UTC).replace(tzinfo=None, microsecond=0)
 
 
 def load_facts(db: Session, service: Service, now: datetime) -> StatusFacts:

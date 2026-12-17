@@ -35,3 +35,16 @@ def test_service_script_calls_the_api(client):
 def test_service_script_loads_the_document_list(client):
     response = client.get("/js/service.js")
     assert "/documents" in response.text
+
+
+def test_notices_script_is_served_and_safe(client):
+    text = client.get("/js/notices.js").text
+    assert "innerHTML" not in text
+    assert "closure" in text
+
+
+def test_pages_show_notices(client):
+    assert 'id="notices"' in client.get("/").text
+    assert 'id="notices"' in client.get("/service.html").text
+    assert "/api/v1/notices" in client.get("/js/app.js").text
+    assert "/notices" in client.get("/js/service.js").text

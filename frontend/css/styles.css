@@ -464,3 +464,68 @@ body {
   background: #fbd3ce;
   color: #8a150c;
 }
+
+.notices-section {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 0;
+}
+
+.notices-section h2 {
+  margin: 0 0 0.75rem;
+}
+
+.notices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.notice {
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid;
+}
+
+.notice h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice .notice-meta {
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+.notice-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+
+.notice-closure {
+  background: #fbd3ce;
+  border-color: #ec9a92;
+  color: #5c0d07;
+}
+
+.notice-warning {
+  background: #fce7a8;
+  border-color: #e3b95a;
+  color: #4a2b00;
+}
+
+.notice-info {
+  background: #dbe8ff;
+  border-color: #9db9ee;
+  color: #0f2a5e;
+}

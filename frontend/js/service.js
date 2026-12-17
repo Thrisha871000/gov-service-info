@@ -1,3 +1,4 @@
+import { loadNotices } from "/js/notices.js";
 import { STATUS } from "/js/status.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -111,6 +112,12 @@ async function load() {
       throw new Error(`Server answered ${response.status}`);
     }
     show(await response.json());
+    loadNotices(
+      `/api/v1/services/${id}/notices`,
+      document.getElementById("notices-section"),
+      document.getElementById("notices"),
+      document.getElementById("notices-message"),
+    );
     loadDocuments();
   } catch (error) {
     message.textContent = "Could not load this service. Please try again.";

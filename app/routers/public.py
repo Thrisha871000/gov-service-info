@@ -2,13 +2,15 @@ from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
-from app.models import Service, ServiceDocument
+from app.models import Notice, Service, ServiceDocument
 from app.schemas.document import DocumentOut, ServiceDocuments
+from app.schemas.notice import NoticeOut
 from app.schemas.service import DepartmentOut, ServiceDetail, ServiceSummary
+from app.services.notices import active_notice_rows
 from app.services.status import Status, evaluate_status
 from app.services.status_service import load_facts, utc_now
 
@@ -29,6 +31,22 @@ def _summary(service: Service, status: Status) -> ServiceSummary:
         name_kn=service.name_kn,
         department=DepartmentOut.model_validate(service.department),
         status=status,
+    )
+
+
+def _notice_out(notice: Notice, department, service: Service | None) -> NoticeOut:
+    return NoticeOut(
+        id=notice.id,
+        title_en=notice.title_en,
+        title_kn=notice.title_kn,
+        body_en=notice.body_en,
+        body_kn=notice.body_kn,
+        severity=notice.severity,
+        starts_at=_aware(notice.starts_at),
+        expires_at=_aware(notice.expires_at),
+        department=DepartmentOut.model_validate(department),
+        service_id=notice.service_id,
+        service_name_en=service.name_en if service else None,
     )
 
 
@@ -78,3 +96,22 @@ def get_service_documents(service_id: int, db: DbSession):
         reviewed_on=reviewed_on,
         documents=[DocumentOut.model_validate(document) for document in documents],
     )
+
+
+@router.get("/notices", response_model=list[NoticeOut])
+def list_notices(db: DbSession):
+    rows = db.execute(active_notice_rows(utc_now())).all()
+    return [_notice_out(notice, department, service) for notice, department, service in rows]
+
+
+@router.get("/services/{service_id}/notices", response_model=list[NoticeOut])
+def get_service_notices(service_id: int, db: DbSession):
+    service = db.get(Service, service_id)
+    if service is None or not service.is_active:
+        raise HTTPException(status_code=404, detail="Service not found")
+    query = active_notice_rows(utc_now()).where(
+        Notice.department_id == service.department_id,
+        or_(Notice.service_id.is_(None), Notice.service_id == service.id),
+    )
+    rows = db.execute(query).all()
+    return [_notice_out(notice, department, svc) for notice, department, svc in rows]

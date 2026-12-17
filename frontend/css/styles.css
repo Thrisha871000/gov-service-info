@@ -529,3 +529,39 @@ body {
   border-color: #9db9ee;
   color: #0f2a5e;
 }
+
+
+.panel-wide {
+  max-width: 36rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.panel textarea {
+  font: inherit;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: #fff;
+  resize: vertical;
+}
+
+.notice-state {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid currentColor;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.notice .card-actions {
+  margin-top: 0.6rem;
+}

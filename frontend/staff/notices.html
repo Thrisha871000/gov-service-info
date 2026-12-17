@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Manage notices | Seva Info</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="sample-strip">Sample data for demonstration. Not an official government website.</div>
+  <header class="site-header">
+    <a class="brand" href="/">Seva Info</a>
+    <span class="header-actions">
+      <a class="link-button" href="/staff/dashboard.html">Dashboard</a>
+      <a class="link-button" id="admin-link" href="/staff/admin.html" hidden>Manage staff</a>
+      <button type="button" class="link-button" id="logout">Log out</button>
+    </span>
+  </header>
+  <main class="results-section">
+    <h1>Notices</h1>
+    <p id="welcome" class="message"></p>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <form class="panel panel-wide" id="notice-form">
+      <h2 id="form-heading">Add a notice</h2>
+
+      <div class="field" id="department-row" hidden>
+        <label for="department">Department</label>
+        <select id="department"></select>
+      </div>
+
+      <div class="field">
+        <label for="title">Title (up to 100 characters)</label>
+        <input id="title" type="text" required maxlength="100" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="body">Message (up to 500 characters)</label>
+        <textarea id="body" rows="4" required maxlength="500"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="severity">Type</label>
+        <select id="severity">
+          <option value="info">Information</option>
+          <option value="warning">Warning</option>
+          <option value="closure">Closure</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="service">Applies to</label>
+        <select id="service"></select>
+      </div>
+
+      <div class="field" id="starts-row">
+        <label for="starts">Starts (optional, leave empty to start now)</label>
+        <input id="starts" type="datetime-local">
+      </div>
+
+      <div class="field">
+        <label for="expires">Expires</label>
+        <input id="expires" type="datetime-local" required>
+      </div>
+
+      <p class="small">
+        Times use your computer's local time. A notice disappears from the public pages
+        when it expires, and stays in the history.
+      </p>
+
+      <div class="card-actions">
+        <button type="submit" class="btn" id="submit">Publish notice</button>
+        <button type="button" class="btn btn-secondary" id="cancel" hidden>Cancel editing</button>
+      </div>
+    </form>
+
+    <h2>Notices</h2>
+    <ul class="notices" id="notices"></ul>
+  </main>
+  <script type="module" src="/js/staff-notices.js"></script>
+</body>
+</html>

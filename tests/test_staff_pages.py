@@ -78,3 +78,30 @@ def test_dashboard_shows_the_admin_link_only_for_admins(client):
     assert 'id="admin-link"' in client.get("/staff/dashboard.html").text
     script = client.get("/js/staff-dashboard.js").text
     assert 'role === "admin"' in script
+
+
+def test_staff_notices_page_is_served_and_hidden_from_search_engines(client):
+    response = client.get("/staff/notices.html")
+    assert response.status_code == 200
+    assert "noindex" in response.text
+    assert 'id="notice-form"' in response.text
+    assert 'id="notices"' in response.text
+
+
+def test_staff_notices_script_uses_the_right_endpoints(client):
+    text = client.get("/js/staff-notices.js").text
+    assert "/api/v1/staff/notices" in text
+    assert "/api/v1/staff/services" in text
+    assert "/api/v1/admin/departments" in text
+    assert "/archive" in text
+    assert '"PATCH"' in text
+
+
+def test_staff_notices_script_does_not_store_or_render_html(client):
+    text = client.get("/js/staff-notices.js").text
+    for forbidden in ("innerHTML", "localStorage", "sessionStorage", "document.cookie"):
+        assert forbidden not in text, forbidden
+
+
+def test_dashboard_links_to_the_notices_page(client):
+    assert "/staff/notices.html" in client.get("/staff/dashboard.html").text

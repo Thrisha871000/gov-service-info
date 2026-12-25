@@ -1,3 +1,4 @@
+import { initLanguage } from "/js/i18n.js";
 import { loadNotices } from "/js/notices.js";
 import { STATUS } from "/js/status.js";
 
@@ -62,6 +63,7 @@ form.addEventListener("submit", (event) => {
   loadServices(input.value.trim());
 });
 
+await initLanguage();
 loadNotices(
   "/api/v1/notices",
   document.getElementById("notices-section"),

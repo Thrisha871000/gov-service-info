@@ -565,3 +565,30 @@ body {
 .notice .card-actions {
   margin-top: 0.6rem;
 }
+
+.lang-switch {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.lang-switch button {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #3b5290;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: #fff;
+  color: #14295a;
+  font-weight: 700;
+}
+
+:lang(kn) {
+  font-family: "Noto Sans Kannada", "Nirmala UI", "Tunga", system-ui, sans-serif;
+  line-height: 1.7;
+}

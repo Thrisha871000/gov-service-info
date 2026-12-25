@@ -3,33 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Seva Info: Government service availability</title>
+  <title data-i18n="page_title">Seva Info: Government service availability</title>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-  <div class="sample-strip">Sample data for demonstration. Not an official government website.</div>
+  <div class="sample-strip" data-i18n="sample_strip">
+    Sample data for demonstration. Not an official government website.
+  </div>
   <header class="site-header">
-    <a class="brand" href="/">Seva Info</a>
-    <span class="office">Demo Taluk Office (sample)</span>
+    <a class="brand" href="/" data-i18n="brand">Seva Info</a>
+    <span class="header-actions">
+      <span class="office" data-i18n="office_name">Demo Taluk Office (sample)</span>
+      <span class="lang-switch" role="group" aria-label="Language" data-i18n-label="language_label">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="kn" aria-pressed="false" lang="kn">ಕನ್ನಡ</button>
+      </span>
+    </span>
   </header>
   <main>
     <section class="hero">
-      <h1>Know before you go to the office</h1>
-      <p>Find the right department and check whether a service is working today.</p>
+      <h1 data-i18n="hero_title">Know before you go to the office</h1>
+      <p data-i18n="hero_text">
+        Find the right department and check whether a service is working today.
+      </p>
       <form class="search" role="search" id="search-form">
-        <label for="q" class="visually-hidden">Search a service</label>
+        <label for="q" class="visually-hidden" data-i18n="search_label">Search a service</label>
         <input id="q" name="q" type="search" maxlength="100" autocomplete="off"
-               placeholder="Search, e.g. income certificate">
-        <button type="submit">Search</button>
+               placeholder="Search, e.g. income certificate"
+               data-i18n-placeholder="search_placeholder">
+        <button type="submit" data-i18n="search_button">Search</button>
       </form>
     </section>
     <section class="notices-section" id="notices-section" hidden>
-      <h2>Notices</h2>
+      <h2 data-i18n="notices_heading">Notices</h2>
       <p id="notices-message" class="message" aria-live="polite"></p>
       <ul class="notices" id="notices"></ul>
     </section>
     <section class="results-section">
-      <h2>Services today</h2>
+      <h2 data-i18n="services_heading">Services today</h2>
       <p id="message" class="message" aria-live="polite"></p>
       <ul class="cards" id="results"></ul>
     </section>
